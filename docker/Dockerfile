@@ -36,6 +36,7 @@ RUN set -eux; \
        libpq5 \
        libpq-dev \
        git \
+       gnupg \
        net-tools \
        procps \
        wget; \
