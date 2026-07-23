@@ -41,7 +41,8 @@ from django.conf import settings
 from django.core.files.uploadhandler import StopFutureHandlers
 from django.http import QueryDict
 from django.http.multipartparser import MultiPartParser as DjangoMultiPartParser
-from django.http.multipartparser import MultiPartParserError, parse_header, ChunkIter
+from django.http.multipartparser import MultiPartParserError, ChunkIter
+from django.http.multipartparser import parse_header_parameters as parse_header
 
 import six
 
