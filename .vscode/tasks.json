@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Install dependencies",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python -m pip install -r requirements.txt -r requirements-devel.txt",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Migrate database",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python manage.py migrate --noinput",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Compile messages + collect static",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python manage.py compilemessages && ${workspaceFolder}/.venv/bin/python manage.py collectstatic --noinput",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run server",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python manage.py runserver",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Run tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python -m pytest tests",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
